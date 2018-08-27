@@ -1,0 +1,9 @@
+Welcome to the thincrest wiki!
+# Known issues
+## A comparison window of IntelliJ gives broken information
+If a comparison window of IntelliJ gives broken information like following,
+![screen shot 2018-08-24 at 5 43 46 am](https://user-images.githubusercontent.com/529265/44551042-f130b400-a760-11e8-8d22-436236fc1079.png)
+
+this behavior is caused by an IntelliJ side's bug described as[IDEA-193010](https://youtrack.jetbrains.com/issue/IDEA-193010).
+Use Intellij not having this bug is the solution.
+Or you can print the strings (message, expected, and actual passed to ComparisonFailure's constructor) would be a workaround.
