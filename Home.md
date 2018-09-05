@@ -2,9 +2,9 @@ When you test a Java class ```BankAccount```, don't you think that it's cool if 
 
 ![screenshot from 2018-09-06 03-39-02](https://user-images.githubusercontent.com/529265/45114161-32748b00-b187-11e8-8cf1-134771092a87.png)
 
-```thincrest``` library is for that.
+```thincrest``` library is for that. 
+Suppose that you have a class to be tested like this. (Constructors and getters are omitted. Full version is found [here](https://github.com/dakusui/thincrest/blob/master/src/test/java/com/github/dakusui/crest/examples/BankAccount.java))
 
-Suppose that you have a class to be tested like this.
 
 ```java
   public static class BankAccount {
@@ -21,18 +21,11 @@ Suppose that you have a class to be tested like this.
         this.type = type;
         this.amount = amount;
       }
-
-      public Type getType() {
-        return this.type;
-      }
-
-      public int getAmount() {
-        return this.amount;
-      }
+      ...
 
       @Override
       public String toString() {
-        return String.format("%s:%s", this.type, this.amount);
+        return String.format("%s:%s", this.getType(), this.getAmount());
       }
     }
 
@@ -40,17 +33,7 @@ Suppose that you have a class to be tested like this.
     int          balance;
     List<Record> history = new LinkedList<>();
 
-    public BankAccount(String name) {
-      this.name = name;
-    }
-
-    public String getName() {
-      return this.name;
-    }
-
-    public int getBalance() {
-      return balance;
-    }
+    ...
 
     public void deposit(int amount) {
       this.balance += amount;
@@ -60,10 +43,6 @@ Suppose that you have a class to be tested like this.
     public void withdraw(int amount) {
       this.balance -= amount;
       this.history.add(new Record(Record.Type.WITHDRAW, amount));
-    }
-
-    public List<Record> getHistory() {
-      return Collections.unmodifiableList(this.history);
     }
 
     @Override
