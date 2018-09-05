@@ -13,6 +13,23 @@ Don't you think that it's cool if you can get a comparison window like this?
 
 You can find more on this example in [Usage](https://github.com/dakusui/thincrest/wiki/Usage)
 
+
+**thincrest**(pronounced 'think rest') is a small library that does assertions
+ such as **Hamcrest**[[1]] and **Assert J**[[2]]. It is designed to be able to
+  balance following values
+  
+ * Avoid fail->fix->run->fail->fix->run loop.
+ * Readable messages on failures.
+ * Readable test codes.
+ * IDE friendliness.
+ * Easy to use with various classes without writing custom matchers, although it is still possible.
+ 
+It used to be a thin wrapper for **Hamcrest** ant it is the reason why this library
+was initially named so, but it is not anymore.
+
+# Requirements
+**thincrest** requires Java SE8 or later. 
+
 # Installation
 You can use following maven coordinate.
 
@@ -37,3 +54,18 @@ If a comparison window of IntelliJ gives broken information like following,
 this behavior is caused by an IntelliJ side's bug described as [IDEA-193010](https://youtrack.jetbrains.com/issue/IDEA-193010).
 Use Intellij not having this bug (previous to 2018.1 or newer than it) is the solution.
 Or you can print the strings (```message```, ```expected```, and ```actual``` that you are passing to ```ExecutionFailure```'s constructor) would be a workaround.
+
+# References
+* [0] "JUnit"
+* [1] "Hamcrest"
+* [2] "Summary of Changes in version 4.4", JUnit team
+* [3] "Hamcrest" article in Wikipedia
+* [4] "Assert J"
+* [5] "Google Truth"
+
+[0]: http://junit.org/junit4/
+[1]: http://hamcrest.org/
+[2]: https://github.com/junit-team/junit4/blob/master/doc/ReleaseNotes4.4.md#summary-of-changes-in-version-44
+[3]: https://en.wikipedia.org/wiki/Hamcrest
+[4]: http://google.github.io/truth/
+[5]: http://google.github.io/truth/
