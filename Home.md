@@ -1,3 +1,4 @@
+# thincrest
 When you are testing a Java class ```BankAccount```, you probably write a test scenario like following.
 
 ```java
@@ -26,10 +27,11 @@ You can find more on this example in [Tutorial](https://github.com/dakusui/thinc
 It used to be a thin wrapper for **Hamcrest** ant it is the reason why this library
 was initially named so, but it is not anymore.
 
-# Requirements
+# Usage
+## Requirements
 **thincrest** requires Java SE8 or later. 
 
-# Installation
+## Installation
 You can use following maven coordinate.
 
 ```xml
