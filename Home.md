@@ -1,55 +1,4 @@
-When you test a Java class ```BankAccount```, don't you think that it's cool if you can get a comparison window like this?
-
-![screenshot from 2018-09-06 03-39-02](https://user-images.githubusercontent.com/529265/45114161-32748b00-b187-11e8-8cf1-134771092a87.png)
-
-```thincrest``` library is for that. 
-Suppose that you have a class to be tested like this. (Constructors and getters are omitted. Full version is found [here](https://github.com/dakusui/thincrest/blob/master/src/test/java/com/github/dakusui/crest/examples/BankAccount.java))
-
-
-```java
-  public static class BankAccount {
-    public static class Record {
-      public enum Type {
-        WITHDRAW,
-        DEPOSIT
-      }
-
-      private final Type type;
-      private final int  amount;
-
-      ...
-
-      @Override
-      public String toString() {
-        return String.format("%s:%s", this.getType(), this.getAmount());
-      }
-    }
-
-    final String name;
-    int          balance;
-    List<Record> history = new LinkedList<>();
-
-    ...
-
-    public void deposit(int amount) {
-      this.balance += amount;
-      this.history.add(new Record(Record.Type.WITHDRAW /* BUG! */, amount));
-    }
-
-    public void withdraw(int amount) {
-      this.balance -= amount;
-      this.history.add(new Record(Record.Type.WITHDRAW, amount));
-    }
-
-    @Override
-    public String toString() {
-      return "BankAcccount:" + this.name;
-    }
-  }
-
-```
-
-And your test scenario looks like this.
+When you are testing a Java class ```BankAccount```, you probably write a test scenario like following.
 
 ```java
     BankAccount bankAccount = new BankAccount("John Doe");
@@ -57,19 +6,27 @@ And your test scenario looks like this.
     bankAccount.withdraw(110);
 ```
 
-The assertion you would write will be like this.
+Don't you think that it's cool if you can get a comparison window like this?
+![screenshot from 2018-09-06 03-39-02](https://user-images.githubusercontent.com/529265/45114161-32748b00-b187-11e8-8cf1-134771092a87.png)
 
-```java
-    assertThat(
-        bankAccount,
-        allOf(
-            asString("getName").equalTo("John Doe").$(),
-            asInteger("getBalance").equalTo(890).$(),
-            asObject(call("getHistory").andThen("get", 0).andThen("getType").$())
-                .equalTo(BankAccount.Record.Type.DEPOSIT).$()
-        )
-    );
+```thincrest``` library is for that. 
+
+You can find more on this example in [Usage](https://github.com/dakusui/thincrest/wiki/Usage)
+
+# Installation
+You can use following maven coordinate.
+
+```xml
+<dependency>
+  <groupId>com.github.dakusui</groupId>
+  <artifactId>thincrest</artifactId>
+  <version>{VERSION}</version>
+</dependency>
 ```
+
+Replace ```{VERSION}``` with one that you are going to use such as ```3.5.0```. 
+You can check available versions from [here](https://search.maven.org/search?q=a:thincrest)(The Central Repository).
+All released versions are listed [here](https://github.com/dakusui/thincrest/releases)(GitHub).
 
 # Known issues
 ## A comparison window of IntelliJ gives broken information
