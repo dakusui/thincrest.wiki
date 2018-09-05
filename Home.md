@@ -11,18 +11,17 @@ Don't you think that it's cool if you can get a comparison window like this?
 
 ```thincrest``` library is for that. 
 
-You can find more on this example in [Usage](https://github.com/dakusui/thincrest/wiki/Usage)
-
+You can find more on this example in [Tutorial](https://github.com/dakusui/thincrest/wiki/Tutorial)
 
 **thincrest**(pronounced 'think rest') is a small library that does assertions
  such as **Hamcrest**[[1]] and **Assert J**[[2]]. It is designed to be able to
   balance following values
   
- * Avoid fail->fix->run->fail->fix->run loop.
  * Readable messages on failures.
  * Readable test codes.
- * IDE friendliness.
+ * Avoid fail->fix->run->fail->fix->run loop.
  * Easy to use with various classes without writing custom matchers, although it is still possible.
+ * IDE friendliness.
  
 It used to be a thin wrapper for **Hamcrest** ant it is the reason why this library
 was initially named so, but it is not anymore.
