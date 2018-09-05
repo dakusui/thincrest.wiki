@@ -1,7 +1,6 @@
 
 Suppose that you have a class to be tested like this. (Constructors and getters are omitted. Full version is found [here](https://github.com/dakusui/thincrest/blob/master/src/test/java/com/github/dakusui/crest/examples/BankAccount.java))
 
-
 ```java
   public static class BankAccount {
     public static class Record {
@@ -52,6 +51,29 @@ And your test scenario looks like this.
     bankAccount.deposit(1000);
     bankAccount.withdraw(110);
 ```
+
+# Writing an assertion
+Once you install the dependency, lets static import **thincrest**'s facade ```Crest```
+to use it from your test class.
+
+```java
+import static com.github.dakusui.crest.Crest.*;
+```
+
+This enables you to use following static methods without typing the class name.
+
+* assertThat(...)
+* allOf(Matcher<? super T>... matchers)
+* anyOf(Matcher<? super T>... matchers)
+* asObject(...)
+* asComparableOf(...)
+* asString(...)
+* asObjectList(...)
+* asListOf(...)
+* asObjectMap(...)
+* asMapOf(...)
+
+
 
 The assertion you would write will be like this.
 
