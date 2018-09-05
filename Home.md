@@ -17,10 +17,6 @@ Suppose that you have a class to be tested like this. (Constructors and getters 
       private final Type type;
       private final int  amount;
 
-      public Record(Type type, int amount) {
-        this.type = type;
-        this.amount = amount;
-      }
       ...
 
       @Override
