@@ -1,10 +1,12 @@
 # [thincrest](https://github.com/dakusui/thincrest/wiki)
 When you are testing a Java class ```BankAccount```, you probably write a test scenario like following.
 
-```java
+```java 
+{
     BankAccount bankAccount = new BankAccount("John Doe");
     bankAccount.deposit(1000);
     bankAccount.withdraw(110);
+} 
 ```
 
 Don't you think that it's cool if you can get a comparison window like this when you hit a bug?
